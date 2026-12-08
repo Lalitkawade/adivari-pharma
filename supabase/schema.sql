@@ -139,17 +139,211 @@ END $$;
 -- ==============================================================================
 -- INITIAL THERAPEUTIC CATEGORIES
 -- Pre-configures standard therapeutic categories so products can be categorized immediately.
--- Products themselves are 100% DYNAMIC: add, update, and delete anytime via Admin Suite.
 -- ==============================================================================
 INSERT INTO public.categories (id, name, slug, description)
 VALUES
-  ('cat-1', 'Critical Care & Antibiotics', 'critical-care-antibiotics', 'Advanced broad-spectrum antibiotics, carbapenems, and glycylcyclines formulated for ICU and multidrug-resistant infections.'),
+  ('cat-1', 'Critical Care & Antibiotics', 'critical-care-antibiotics', 'Advanced broad-spectrum antibiotics, carbapenems, glycylcyclines, polymyxins, and cephalosporins formulated for ICU and multidrug-resistant infections.'),
   ('cat-2', 'Anticoagulants', 'anticoagulants', 'High-purity unfractionated heparins and emergency cardiovascular antithrombotic parenterals for hemodialysis and surgical bypass.'),
   ('cat-3', 'Gastroenterology', 'gastroenterology', 'Targeted lyophilized proton pump inhibitors (PPIs) for hospital-grade acute GI bleeding and severe acid reflux management.'),
   ('cat-4', 'Emergency Injectables', 'emergency-injectables', 'Rapid-onset parenteral formulations for emergency resuscitation, acute anesthesia, and critical care units.'),
-  ('cat-5', 'General Formulations', 'general-formulations', 'Standard hospital parenterals, electrolyte balancers, and secondary supportive therapies manufactured under WHO-GMP compliance.')
+  ('cat-5', 'General Formulations', 'general-formulations', 'Standard hospital parenterals, electrolyte balancers, and secondary supportive therapies manufactured under WHO-GMP compliance.'),
+  ('cat-6', 'Hepatoprotective & Antioxidants', 'hepatoprotective-antioxidants', 'Master antioxidant and cellular hepatoprotective parenterals engineered for alcoholic liver disease, hepatitis, septicemia, and oxidative stress.')
 ON CONFLICT (id) DO NOTHING;
 
--- NOTE: Products table is left empty by default.
--- All products are managed dynamically through the Admin Portal (/admin/products) or Supabase Table Editor.
+-- ==============================================================================
+-- INITIAL CLIENT PRODUCT PORTFOLIO (9 FORMULATIONS)
+-- Safe idempotent seed: inserts products if not present; editable/deletable anytime via Admin Portal (/admin/products).
+-- ==============================================================================
+INSERT INTO public.products (
+  id,
+  name,
+  "genericName",
+  category,
+  "dosageForm",
+  strength,
+  packaging,
+  indications,
+  "shelfLife",
+  storage,
+  image,
+  status,
+  "exportMarkets",
+  "dossierAvailable",
+  description,
+  pharmacopeia,
+  "casNumber"
+)
+VALUES
+  (
+    'prod-glutanzyme-600mg',
+    'GLUTANZYME 600 mg',
+    'Glutathione for Injection 600 mg',
+    'Hepatoprotective & Antioxidants',
+    'Lyophilized Powder for IV Injection',
+    '600 mg / Vial',
+    'Single Dose Lyophilized Vial in Unit Carton (For Intravenous Use Only)',
+    'Alcoholic Liver Disease (ALD), Hepatitis, Septicemia, Hepatocellular Edema & Fatty Degeneration, and Increased Oxidative Stress.',
+    '24 Months',
+    'Store below 25°C in a cool, dry place. Protect from light and moisture.',
+    '/images/products/glutanzyme-600mg.jpg',
+    'active',
+    ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
+    true,
+    'Master anti-oxidant injection that resets disturbed biotransformation phase II reactions, enhances mitochondrial function by replenishing GSH, and reduces inflammatory mediators (TNF-alpha, IL-6 & IL-8). Restores free radical and antioxidant balance, regenerates Vitamin C & E, enhances immune function, and supports measurable liver biomarker improvement (S. Bilirubin 28%, SGOT 38%, SGPT 43%, GGT 35%).',
+    'USP',
+    '70-18-8'
+  ),
+  (
+    'prod-threptohepa-5000',
+    'THREPTOHEPA 5000',
+    'Heparin Sodium Injection IP 5000 IU / 5ml',
+    'Anticoagulants',
+    'Sterile Solution for IV or Subcutaneous Injection',
+    '5000 IU / 5ml',
+    '5ml Glass Vial in Unit Carton (For IV or Subcutaneous Use Only)',
+    'Cardiopulmonary Bypass for Heart Surgery, Acute Coronary Syndrome, Deep-Vein Thrombosis (DVT), Pulmonary Embolism & VTE Prophylaxis, and Hemofiltration.',
+    '24 Months',
+    'Store below 25°C. Do not freeze. Protect from light.',
+    '/images/products/threptohepa-5000.jpg',
+    'active',
+    ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
+    true,
+    'Trusted glycosaminoglycan anticoagulant with potent antithrombotic and anti-inflammatory properties. Effectively prevents deep vein thrombosis (DVT) and pulmonary emboli in at-risk patients, providing potent efficacy and established safety for VTE prophylaxis, cardiopulmonary bypass, acute coronary syndrome, and hemofiltration.',
+    'IP',
+    '9041-08-1'
+  ),
+  (
+    'prod-esorior-40mg',
+    'ESORIOR-40 mg',
+    'Esomeprazole for Injection 40 mg',
+    'Gastroenterology',
+    'Lyophilized Powder for Intravenous Injection',
+    '40 mg / Vial',
+    'Single Dose Lyophilized Vial (For Intravenous Use Only)',
+    'Upper GI Bleeding, Stress Ulcer Prophylaxis, Bleeding Peptic Ulcer, and Critically Ill Hospitalized Patients.',
+    '24 Months',
+    'Store below 25°C. Protect from moisture and light.',
+    '/images/products/esorior-40mg.jpg',
+    'active',
+    ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
+    true,
+    'Superior intravenous Proton Pump Inhibitor (PPI) providing powerful gastric acid control (time pH > 4 of 47.8% during first 4 hours and 55% on day 3 vs. Pantoprazole IV 18.9% and 35.2%). Delivers 94.2% success in controlling recurrent ulcer bleeding within the first 72 hours (recommended stress & bleeding ulcer regimen: 80 mg/30 min, then 8 mg/hr for 72 hours).',
+    'USP',
+    '161796-78-7'
+  ),
+  (
+    'prod-cefusurj-1-5g',
+    'CEFUSURJ 1.5 G',
+    'Cefoperazone & Sulbactam for Injection 1.5 g',
+    'Critical Care & Antibiotics',
+    'Sterile Dry Powder for IM & IV Injection',
+    '1.5 g / Vial',
+    '1.5 g Single Dose Glass Vial in Unit Carton (For IM & IV Use Only)',
+    'Nosocomial Infections, Complicated Urinary Tract Infections (cUTI), Complicated Intra-Abdominal Infections (cIAIs), Pre & Post-Surgical Infections, Septicemia, SSTIs, and Bone & Joint Infections.',
+    '24 Months',
+    'Store below 25°C. Protect from light and moisture.',
+    '/images/products/cefusurj-1-5g.jpg',
+    'active',
+    ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
+    true,
+    'Broad-spectrum beta-lactam / beta-lactamase inhibitor parenteral therapy optimizing treatment outcomes with minimal resistance against Acinetobacter baumannii (0%) and Pseudomonas aeruginosa (2.4%). Achieves >91% microbiological success as empirical therapy in intra-abdominal infections with a 25% reduction in overall ICU mortality rate.',
+    'USP',
+    '62893-20-3'
+  ),
+  (
+    'prod-meroxcess-1gm',
+    'MEROXCESS-1GM',
+    'Meropenem Injection IP 1000 mg (1 gm)',
+    'Critical Care & Antibiotics',
+    'Powder for IV Injection or Infusion Reconstitution',
+    '1000 mg (1 gm) / Vial',
+    '1 Vial Unit Carton (For Intravenous Use Only)',
+    'Ventilator-Associated Pneumonia (VAP), Septicemia, Bacterial Meningitis, Febrile Neutropenia, and Complicated Intra-Abdominal Infections (IAIs).',
+    '24 Months',
+    'Store protected from moisture at a temperature not exceeding 30°C.',
+    '/images/products/meroxcess-1gm.jpg',
+    'active',
+    ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
+    true,
+    'Carbapenem antibiotic of choice against multidrug-resistant Gram-negative bacilli (MDR GNB) and ESBL-producing Enterobacteriaceae (100% ESBL pathogen eradication). Delivers 91.4% clinical response in sepsis (vs. Imipenem 87.2%) and is recommended by ATS, IDSA, and Surgical Infection Society guidelines for empirical therapy in IAIs and VAP.',
+    'IP',
+    '119478-56-7'
+  ),
+  (
+    'prod-colistibact',
+    'COLISTIBACT (1 / 2 / 3 / 4.5 MIU)',
+    'Colistimethate Sodium for Injection IP',
+    'Critical Care & Antibiotics',
+    'Lyophilized Powder for IV Injection, Infusion or Inhalation',
+    '1 MIU, 2 MIU, 3 MIU & 4.5 MIU',
+    'Single Dose Vial in Unit Carton (Available in 1, 2, 3 & 4.5 Million IU/Vial)',
+    'Ventilator-Associated Pneumonia (VAP), Sepsis, and Life-Threatening Multidrug-Resistant Gram-Negative Bacterial (MDR GNB) Infections.',
+    '24 Months',
+    'Store below 25°C. Protect from light and moisture.',
+    '/images/products/colistibact.jpg',
+    'active',
+    ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
+    true,
+    'Polymyxin critical care parenteral available in 1 MIU, 2 MIU, 3 MIU, and 4.5 MIU strengths. A 9 MIU/day divided regimen (3 MIU x 3 times for 10-14 days) ensures 2.93 mg/L Cmax, ~79% clinical cure rate, and lower incidence of renal toxicity, with 100% synergy against P. aeruginosa and A. baumannii alongside carbapenems or tigecycline.',
+    'IP',
+    '8068-28-8'
+  ),
+  (
+    'prod-tigajet-50mg',
+    'TIGAJET-50mg',
+    'Tigecycline for Injection USP 50 mg',
+    'Critical Care & Antibiotics',
+    'Lyophilized Powder for IV Infusion',
+    '50 mg / Vial',
+    '50 mg Single Dose Lyophilized Vial (For IV Use Only)',
+    'Complicated Intra-Abdominal Infections (cIAIs), Complicated Skin & Skin Structure Infections (cSSTIs), Community-Acquired Pneumonia (CAP), and Polymicrobial Infections.',
+    '24 Months',
+    'Store below 25°C. Protect from moisture and light.',
+    '/images/products/tigajet-50mg.jpg',
+    'active',
+    ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
+    true,
+    'US FDA recommended glycylcycline injectable for cIAIs, cSSTIs, and CAP. Exhibits low MIC90 activity against resistant pathogens — MRSA (0.25 mg/L), PRSP (0.03 mg/L), VRE (0.12 mg/L), ESBL E. coli (0.5 mg/L), ESBL K. pneumoniae (2 mg/L) — and achieves 72% synergy with Colistin in XDR A. baumannii isolates.',
+    'USP',
+    '220620-09-7'
+  ),
+  (
+    'prod-tigastin-50mg',
+    'TIGASTIN-50MG',
+    'Tigecycline for Injection USP 50 mg',
+    'Critical Care & Antibiotics',
+    'Lyophilized Powder for IV Infusion',
+    '50 mg / Vial',
+    '50 mg Single Dose Lyophilized Vial (For IV Use Only)',
+    'Complicated Intra-Abdominal Infections (cIAIs), Complicated Skin & Soft Tissue Infections (cSSTIs), Community-Acquired Pneumonia (CAP), and Polymicrobial MDR Infections.',
+    '24 Months',
+    'Store below 25°C. Protect from light and moisture.',
+    '/images/products/tigastin-50mg.jpg',
+    'active',
+    ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
+    true,
+    'US FDA recommended sterile lyophilized Tigecycline injection demonstrating high susceptibility against MRSA (99.9%), PRSP (98%), VRE (100%), ESBL E. coli (99.8%), and ESBL K. pneumoniae (93.4%). Provides 84.1% synergy with Carbapenems and 72% synergy with Colistin against resistant A. baumannii strains.',
+    'USP',
+    '220620-09-7'
+  ),
+  (
+    'prod-cefushone-1-5gm',
+    'CEFUSHONE 1.5gm',
+    'Cefuroxime Injection IP 1.5 gm',
+    'Critical Care & Antibiotics',
+    'Sterile Powder for Intravenous Injection',
+    '1.5 gm / Vial',
+    '1.5 gm Single Use Vial in Unit Carton (For IV Use Only)',
+    'Bone & Joint Infections, Post-Surgical Infections & Knee Arthroplasty Prophylaxis, Skin & Soft Tissue Infections (SSTIs), Urinary Tract Infections (UTIs), and Traumatic Wound Infections.',
+    '24 Months',
+    'Store below 25°C. Protect from light and moisture.',
+    '/images/products/cefushone-1-5gm.jpg',
+    'active',
+    ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
+    true,
+    'Second-generation cephalosporin IV injection achieving 97.2% success in preventing surgical site infections (p=0.001, safe and effective in knee arthroplasty), 88% clinical cure rate in SSTIs, 90% UTI susceptibility (vs. Amoxi/Clav 82.8% & Cefixime 88.2%), and 100% / 94.5% antibacterial activity against S. epidermidis and S. aureus.',
+    'IP',
+    '56238-63-2'
+  )
+ON CONFLICT (id) DO NOTHING;
 

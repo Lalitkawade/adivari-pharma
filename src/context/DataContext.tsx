@@ -113,8 +113,14 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const saved = localStorage.getItem('adivari_categories');
     if (saved) {
       try {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        const parsed: Category[] = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          // Ensure any newly introduced default categories (e.g. cat-6) are present in local cache
+          const missingDefaults = INITIAL_CATEGORIES.filter(
+            def => !parsed.some(c => c.id === def.id || c.name === def.name)
+          );
+          return missingDefaults.length > 0 ? [...parsed, ...missingDefaults] : parsed;
+        }
       } catch (e) {
         console.error('Failed to parse saved categories:', e);
       }
@@ -122,18 +128,26 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return INITIAL_CATEGORIES;
   });
 
-  // Products State - 100% dynamic, never auto-seeds static data
+  // Products State - seeded with initial official catalog on first load when not yet cached
   const [products, setProducts] = useState<Product[]>(() => {
     const saved = localStorage.getItem('adivari_products');
+    const seededV1 = localStorage.getItem('adivari_catalog_seeded_v1');
     if (saved !== null) {
       try {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          if (parsed.length === 0 && !seededV1) {
+            localStorage.setItem('adivari_catalog_seeded_v1', 'true');
+            return INITIAL_PRODUCTS;
+          }
+          return parsed;
+        }
       } catch (e) {
         console.error('Failed to parse saved products:', e);
       }
     }
-    return [];
+    localStorage.setItem('adivari_catalog_seeded_v1', 'true');
+    return INITIAL_PRODUCTS;
   });
 
   // Website Leads / Quotations State
@@ -357,7 +371,11 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const supabase = getSupabaseClient();
     if (supabase && isCloudConnected) {
       try {
-        await supabase.from('products').insert([newProduct]);
+        const { error } = await supabase.from('products').insert([newProduct]);
+        if (error) {
+          console.error('Supabase product insert error:', error);
+          toast.error(`Cloud sync warning: ${error.message}`);
+        }
       } catch (err) {
         console.warn('Supabase product insert failed:', err);
       }
@@ -372,7 +390,11 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const supabase = getSupabaseClient();
     if (supabase && isCloudConnected) {
       try {
-        await supabase.from('products').update(updates).eq('id', id);
+        const { error } = await supabase.from('products').update(updates).eq('id', id);
+        if (error) {
+          console.error('Supabase product update error:', error);
+          toast.error(`Cloud sync warning: ${error.message}`);
+        }
       } catch (err) {
         console.warn('Supabase product update failed:', err);
       }

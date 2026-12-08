@@ -17,11 +17,15 @@ import {
 import toast from 'react-hot-toast';
 
 const PRESET_IMAGES = [
-  { name: 'Tigastin 50mg', url: '/images/products/tigastin.jpg' },
-  { name: 'Tigajet 50mg', url: '/images/products/tigajet.jpg' },
-  { name: 'Threptohepa 5000', url: '/images/products/threptohepa.jpg' },
-  { name: 'Esorior 40mg', url: '/images/products/esorior.jpg' },
-  { name: 'Meroxcess 1g', url: '/images/products/meroxcess.jpg' }
+  { name: 'Glutanzyme 600mg', url: '/images/products/glutanzyme-600mg.jpg' },
+  { name: 'Threptohepa 5000', url: '/images/products/threptohepa-5000.jpg' },
+  { name: 'Esorior 40mg', url: '/images/products/esorior-40mg.jpg' },
+  { name: 'Cefusurj 1.5g', url: '/images/products/cefusurj-1-5g.jpg' },
+  { name: 'Meroxcess 1gm', url: '/images/products/meroxcess-1gm.jpg' },
+  { name: 'Colistibact', url: '/images/products/colistibact.jpg' },
+  { name: 'Tigajet 50mg', url: '/images/products/tigajet-50mg.jpg' },
+  { name: 'Tigastin 50mg', url: '/images/products/tigastin-50mg.jpg' },
+  { name: 'Cefushone 1.5gm', url: '/images/products/cefushone-1-5gm.jpg' }
 ];
 
 export const AdminProducts: React.FC = () => {
@@ -43,11 +47,12 @@ export const AdminProducts: React.FC = () => {
   const [pharmacopeia, setPharmacopeia] = useState<'USP' | 'BP' | 'IP' | 'EP'>('USP');
   const [packaging, setPackaging] = useState('10ml USP Type I vial with flip-off seal');
   const [shelfLife, setShelfLife] = useState('24 Months');
-  const [storage, setStorage] = useState('Store below 25°C. Zone IVb stability compliant.');
+  const [storage, setStorage] = useState('Store below 25°C. Protect from light and moisture.');
+  const [casNumber, setCasNumber] = useState('');
   const [indications, setIndications] = useState('');
   const [description, setDescription] = useState('');
   const [image, setImage] = useState(PRESET_IMAGES[0].url);
-  const [exportMarketsStr, setExportMarketsStr] = useState('Latin America, Southeast Asia, Middle East');
+  const [exportMarketsStr, setExportMarketsStr] = useState('Latin America, Southeast Asia, Middle East, Africa, Central Asia & CIS');
   const [dossierAvailable, setDossierAvailable] = useState(true);
 
   const openAddModal = (initialCat?: string) => {
@@ -58,13 +63,14 @@ export const AdminProducts: React.FC = () => {
     setStrength('');
     setDosageForm('Lyophilized Powder for Injection');
     setPharmacopeia('USP');
-    setPackaging('10ml USP Type I vial with flip-off seal');
+    setPackaging('Single Dose Lyophilized Vial in Unit Carton');
     setShelfLife('24 Months');
-    setStorage('Store below 25°C. Zone IVb stability compliant.');
+    setStorage('Store below 25°C. Protect from light and moisture.');
+    setCasNumber('');
     setIndications('');
     setDescription('');
     setImage(PRESET_IMAGES[0].url);
-    setExportMarketsStr('Latin America, Southeast Asia, Middle East');
+    setExportMarketsStr('Latin America, Southeast Asia, Middle East, Africa, Central Asia & CIS');
     setDossierAvailable(true);
     setIsModalOpen(true);
   };
@@ -80,6 +86,7 @@ export const AdminProducts: React.FC = () => {
     setPackaging(p.packaging);
     setShelfLife(p.shelfLife);
     setStorage(p.storage);
+    setCasNumber(p.casNumber || '');
     setIndications(p.indications);
     setDescription(p.description);
     setImage(p.image);
@@ -119,6 +126,7 @@ export const AdminProducts: React.FC = () => {
       packaging,
       shelfLife,
       storage,
+      casNumber: casNumber.trim() || undefined,
       indications,
       description,
       image,
@@ -438,19 +446,59 @@ export const AdminProducts: React.FC = () => {
                     type="text"
                     value={packaging}
                     onChange={(e) => setPackaging(e.target.value)}
-                    placeholder="e.g. 10ml USP Type I vial with flip-off seal"
+                    placeholder="e.g. Single Dose Lyophilized Vial in Unit Carton"
                     className="w-full bg-[#FAF8F4] border border-[#DDD5C7] text-[#1C221E] rounded-xl p-2.5 focus:outline-none focus:border-[#6E8E7C]"
                   />
                 </div>
                 <div>
                   <label className="block text-[#3B4940] font-semibold mb-1">
-                    Shelf Life &amp; Storage Conditions
+                    Storage Conditions
                   </label>
                   <input
                     type="text"
                     value={storage}
                     onChange={(e) => setStorage(e.target.value)}
-                    placeholder="e.g. Store below 25°C. Zone IVb stability compliant."
+                    placeholder="e.g. Store below 25°C. Protect from light and moisture."
+                    className="w-full bg-[#FAF8F4] border border-[#DDD5C7] text-[#1C221E] rounded-xl p-2.5 focus:outline-none focus:border-[#6E8E7C]"
+                  />
+                </div>
+              </div>
+
+              {/* Shelf Life, CAS Number & Export Markets */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-[#3B4940] font-semibold mb-1">
+                    Shelf Life
+                  </label>
+                  <input
+                    type="text"
+                    value={shelfLife}
+                    onChange={(e) => setShelfLife(e.target.value)}
+                    placeholder="e.g. 24 Months"
+                    className="w-full bg-[#FAF8F4] border border-[#DDD5C7] text-[#1C221E] rounded-xl p-2.5 focus:outline-none focus:border-[#6E8E7C]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[#3B4940] font-semibold mb-1">
+                    CAS Registry Number
+                  </label>
+                  <input
+                    type="text"
+                    value={casNumber}
+                    onChange={(e) => setCasNumber(e.target.value)}
+                    placeholder="e.g. 220620-09-7"
+                    className="w-full bg-[#FAF8F4] border border-[#DDD5C7] text-[#1C221E] rounded-xl p-2.5 focus:outline-none focus:border-[#6E8E7C]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[#3B4940] font-semibold mb-1">
+                    Export Markets (comma-separated)
+                  </label>
+                  <input
+                    type="text"
+                    value={exportMarketsStr}
+                    onChange={(e) => setExportMarketsStr(e.target.value)}
+                    placeholder="Latin America, Southeast Asia, Middle East"
                     className="w-full bg-[#FAF8F4] border border-[#DDD5C7] text-[#1C221E] rounded-xl p-2.5 focus:outline-none focus:border-[#6E8E7C]"
                   />
                 </div>
@@ -496,7 +544,7 @@ export const AdminProducts: React.FC = () => {
                 </div>
               </div>
 
-              {/* Indications & CTD Ready Toggle */}
+              {/* Indications, Clinical Description & CTD Ready Toggle */}
               <div>
                 <label className="block text-[#3B4940] font-semibold mb-1">
                   Clinical Indications / Hospital Applications
@@ -506,6 +554,19 @@ export const AdminProducts: React.FC = () => {
                   value={indications}
                   onChange={(e) => setIndications(e.target.value)}
                   placeholder="Intra-abdominal infections, hospital-acquired pneumonia, acute thrombosis prophylaxis..."
+                  className="w-full bg-[#FAF8F4] border border-[#DDD5C7] text-[#1C221E] rounded-xl p-2.5 focus:outline-none focus:border-[#6E8E7C]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[#3B4940] font-semibold mb-1">
+                  Technical &amp; Clinical Specification Summary
+                </label>
+                <textarea
+                  rows={3}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Key clinical efficacy, spectrum of activity, synergy data, and pharmacopeial compliance details..."
                   className="w-full bg-[#FAF8F4] border border-[#DDD5C7] text-[#1C221E] rounded-xl p-2.5 focus:outline-none focus:border-[#6E8E7C]"
                 />
               </div>
