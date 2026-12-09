@@ -151,7 +151,7 @@ VALUES
 ON CONFLICT (id) DO NOTHING;
 
 -- ==============================================================================
--- INITIAL CLIENT PRODUCT PORTFOLIO (9 FORMULATIONS)
+-- INITIAL CLIENT PRODUCT PORTFOLIO (11 FORMULATIONS)
 -- Safe idempotent seed: inserts products if not present; editable/deletable anytime via Admin Portal (/admin/products).
 -- ==============================================================================
 INSERT INTO public.products (
@@ -194,13 +194,32 @@ VALUES
     '70-18-8'
   ),
   (
+    'prod-glutanzyme-tablets',
+    'GLUTANZYME Tablets',
+    'Glutathione Tablets 500 mg',
+    'Hepatoprotective & Antioxidants',
+    'Oral Film-Coated Tablets',
+    '500 mg / Tablet',
+    '3 x 10 Alu-Alu Blister Strip Box (30 Tablets / Carton)',
+    'Alcoholic Liver Disease (ALD), Chronic Hepatitis Support, Oxidative Stress Management, Cellular Detoxification, and Hepatic Recovery Maintenance.',
+    '24 Months',
+    'Store in a cool, dry place below 25°C. Protect from light and moisture.',
+    '/images/products/glutanzyme-tablets.jpg',
+    'active',
+    ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
+    true,
+    'Oral master antioxidant Glutathione 500 mg tablet formulation supporting continuous hepatoprotective maintenance following parenteral therapy. Helps restore intracellular GSH stores, neutralize reactive oxygen species, regenerate endogenous Vitamin C & Vitamin E, and support liver enzyme normalization.',
+    'USP',
+    '70-18-8'
+  ),
+  (
     'prod-threptohepa-5000',
-    'THREPTOHEPA 5000',
-    'Heparin Sodium Injection IP 5000 IU / 5ml',
+    'THREPTOHEPA (5000 IU & 25000 IU)',
+    'Heparin Sodium Injection IP 5000 IU / 5ml & 25000 IU / 5ml',
     'Anticoagulants',
     'Sterile Solution for IV or Subcutaneous Injection',
-    '5000 IU / 5ml',
-    '5ml Glass Vial in Unit Carton (For IV or Subcutaneous Use Only)',
+    '5000 IU/5ml & 25000 IU/5ml',
+    '5ml Multi-Dose Glass Vial in Unit Carton (Available in 5000 IU & 25000 IU / 5ml)',
     'Cardiopulmonary Bypass for Heart Surgery, Acute Coronary Syndrome, Deep-Vein Thrombosis (DVT), Pulmonary Embolism & VTE Prophylaxis, and Hemofiltration.',
     '24 Months',
     'Store below 25°C. Do not freeze. Protect from light.',
@@ -208,7 +227,7 @@ VALUES
     'active',
     ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
     true,
-    'Trusted glycosaminoglycan anticoagulant with potent antithrombotic and anti-inflammatory properties. Effectively prevents deep vein thrombosis (DVT) and pulmonary emboli in at-risk patients, providing potent efficacy and established safety for VTE prophylaxis, cardiopulmonary bypass, acute coronary syndrome, and hemofiltration.',
+    'Trusted glycosaminoglycan anticoagulant available in 5000 IU / 5ml and high-concentration 25000 IU / 5ml strengths. Effectively prevents deep vein thrombosis (DVT) and pulmonary emboli in at-risk patients, providing potent efficacy and established safety for VTE prophylaxis, cardiopulmonary bypass, acute coronary syndrome, and hemofiltration.',
     'IP',
     '9041-08-1'
   ),
@@ -252,12 +271,12 @@ VALUES
   ),
   (
     'prod-meroxcess-1gm',
-    'MEROXCESS-1GM',
-    'Meropenem Injection IP 1000 mg (1 gm)',
+    'MEROXCESS (500 mg & 1 gm)',
+    'Meropenem Injection IP 500 mg & 1000 mg (1 gm)',
     'Critical Care & Antibiotics',
     'Powder for IV Injection or Infusion Reconstitution',
-    '1000 mg (1 gm) / Vial',
-    '1 Vial Unit Carton (For Intravenous Use Only)',
+    '500 mg & 1000 mg (1 gm) / Vial',
+    'Single Dose Vial in Unit Carton (Available in 500 mg & 1 gm / Vial)',
     'Ventilator-Associated Pneumonia (VAP), Septicemia, Bacterial Meningitis, Febrile Neutropenia, and Complicated Intra-Abdominal Infections (IAIs).',
     '24 Months',
     'Store protected from moisture at a temperature not exceeding 30°C.',
@@ -265,7 +284,7 @@ VALUES
     'active',
     ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
     true,
-    'Carbapenem antibiotic of choice against multidrug-resistant Gram-negative bacilli (MDR GNB) and ESBL-producing Enterobacteriaceae (100% ESBL pathogen eradication). Delivers 91.4% clinical response in sepsis (vs. Imipenem 87.2%) and is recommended by ATS, IDSA, and Surgical Infection Society guidelines for empirical therapy in IAIs and VAP.',
+    'Carbapenem antibiotic of choice available in 500 mg and 1 gm (1000 mg) vials against multidrug-resistant Gram-negative bacilli (MDR GNB) and ESBL-producing Enterobacteriaceae (100% ESBL pathogen eradication). Delivers 91.4% clinical response in sepsis (vs. Imipenem 87.2%) and is recommended by ATS, IDSA, and Surgical Infection Society guidelines for empirical therapy in IAIs and VAP.',
     'IP',
     '119478-56-7'
   ),
@@ -328,12 +347,12 @@ VALUES
   ),
   (
     'prod-cefushone-1-5gm',
-    'CEFUSHONE 1.5gm',
-    'Cefuroxime Injection IP 1.5 gm',
+    'CEFUSHONE (750 mg & 1.5 gm)',
+    'Cefuroxime Injection IP 750 mg & 1.5 gm',
     'Critical Care & Antibiotics',
-    'Sterile Powder for Intravenous Injection',
-    '1.5 gm / Vial',
-    '1.5 gm Single Use Vial in Unit Carton (For IV Use Only)',
+    'Sterile Powder for Intravenous / IM Injection',
+    '750 mg & 1.5 gm / Vial',
+    'Single Use Vial in Unit Carton (Available in 750 mg & 1.5 gm Vials)',
     'Bone & Joint Infections, Post-Surgical Infections & Knee Arthroplasty Prophylaxis, Skin & Soft Tissue Infections (SSTIs), Urinary Tract Infections (UTIs), and Traumatic Wound Infections.',
     '24 Months',
     'Store below 25°C. Protect from light and moisture.',
@@ -341,9 +360,28 @@ VALUES
     'active',
     ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
     true,
-    'Second-generation cephalosporin IV injection achieving 97.2% success in preventing surgical site infections (p=0.001, safe and effective in knee arthroplasty), 88% clinical cure rate in SSTIs, 90% UTI susceptibility (vs. Amoxi/Clav 82.8% & Cefixime 88.2%), and 100% / 94.5% antibacterial activity against S. epidermidis and S. aureus.',
+    'Second-generation cephalosporin injection available in 750 mg and 1.5 gm strengths, achieving 97.2% success in preventing surgical site infections (p=0.001, safe and effective in knee arthroplasty), 88% clinical cure rate in SSTIs, 90% UTI susceptibility (vs. Amoxi/Clav 82.8% & Cefixime 88.2%), and 100% / 94.5% antibacterial activity against S. epidermidis and S. aureus.',
     'IP',
     '56238-63-2'
+  ),
+  (
+    'prod-minomist-100mg',
+    'MINOMIST-100mg',
+    'Minocycline for Injection USP 100 mg',
+    'Critical Care & Antibiotics',
+    'Lyophilized Powder for IV Infusion',
+    '100 mg / Vial',
+    '100 mg Single Dose Lyophilized Vial in Unit Carton (For Intravenous Infusion Only)',
+    'Carbapenem-Resistant Acinetobacter baumannii (CRAB) Infections, MDR Gram-Negative Bacteremia, Hospital-Acquired & Ventilator-Associated Pneumonia (HAP/VAP), and Severe SSTIs.',
+    '24 Months',
+    'Store below 25°C. Protect from light and moisture.',
+    '/images/products/minomist-100mg.jpg',
+    'active',
+    ARRAY['Latin America', 'Southeast Asia', 'Middle East', 'Africa', 'Central Asia & CIS'],
+    true,
+    'Broad-spectrum parenteral tetracycline antibiotic (Minocycline USP 100 mg) formulated for ICU salvage and combination therapy against multidrug-resistant and carbapenem-resistant Acinetobacter baumannii (CRAB), MRSA, and severe nosocomial respiratory or bloodstream infections.',
+    'USP',
+    '13614-98-7'
   )
 ON CONFLICT (id) DO NOTHING;
 

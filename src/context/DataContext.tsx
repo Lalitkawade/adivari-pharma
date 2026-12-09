@@ -53,7 +53,7 @@ const mapSupabaseProduct = (row: any): Product => ({
   indications: row.indications || '',
   shelfLife: row.shelfLife || row.shelf_life || '24 Months',
   storage: row.storage || 'Store below 25°C',
-  image: row.image || '/images/products/tigastin.jpg',
+  image: row.image || '/images/products/tigastin-50mg.jpg',
   status: row.status || 'active',
   exportMarkets: Array.isArray(row.exportMarkets) 
     ? row.exportMarkets 
@@ -128,17 +128,22 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return INITIAL_CATEGORIES;
   });
 
-  // Products State - seeded with initial official catalog on first load when not yet cached
+  // Products State - seeded/synced with latest official catalog on version bump when running locally
   const [products, setProducts] = useState<Product[]>(() => {
     const saved = localStorage.getItem('adivari_products');
-    const seededV1 = localStorage.getItem('adivari_catalog_seeded_v1');
+    const seededV2 = localStorage.getItem('adivari_catalog_seeded_v2');
     if (saved !== null) {
       try {
-        const parsed = JSON.parse(saved);
+        const parsed: Product[] = JSON.parse(saved);
         if (Array.isArray(parsed)) {
-          if (parsed.length === 0 && !seededV1) {
-            localStorage.setItem('adivari_catalog_seeded_v1', 'true');
-            return INITIAL_PRODUCTS;
+          if (!seededV2) {
+            // Merge updated default strengths and newly added formulations into local cache
+            const mergedMap = new Map(parsed.map(p => [p.id, p]));
+            INITIAL_PRODUCTS.forEach(def => {
+              mergedMap.set(def.id, def);
+            });
+            localStorage.setItem('adivari_catalog_seeded_v2', 'true');
+            return Array.from(mergedMap.values());
           }
           return parsed;
         }
@@ -146,7 +151,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         console.error('Failed to parse saved products:', e);
       }
     }
-    localStorage.setItem('adivari_catalog_seeded_v1', 'true');
+    localStorage.setItem('adivari_catalog_seeded_v2', 'true');
     return INITIAL_PRODUCTS;
   });
 

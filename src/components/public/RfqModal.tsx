@@ -224,30 +224,31 @@ export const RfqModal: React.FC<RfqModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#141414]/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="relative w-full max-w-2xl bg-white border border-[#DFDCD4] rounded-[32px] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#141414]/60 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-5">
+      <div className="relative w-full max-w-2xl my-auto bg-white border border-[#DFDCD4] rounded-[24px] sm:rounded-[32px] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="px-6 py-5 border-b border-[#EFECE5] flex items-center justify-between bg-[#FAF9F5]">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#141414] text-white flex items-center justify-center">
-              <FileText className="w-5 h-5" />
+        <div className="px-4 py-3.5 sm:px-6 sm:py-5 border-b border-[#EFECE5] flex items-center justify-between gap-3 bg-[#FAF9F5] shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#141414] text-white flex items-center justify-center shrink-0">
+              <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div>
-              <h3 className="text-lg font-bold text-[#141414] font-['Plus_Jakarta_Sans'] tracking-tight">
+            <div className="min-w-0 flex-1">
+              <h3 className="text-base sm:text-lg font-bold text-[#141414] font-['Plus_Jakarta_Sans'] tracking-tight truncate">
                 Request for Quotation (RFQ)
               </h3>
-              <p className="text-xs text-[#635F55] font-mono">
+              <p className="text-[10px] sm:text-xs text-[#635F55] font-mono truncate">
                 Export Division • {COMPANY_DETAILS.legalName}
               </p>
-              <p className="text-[10px] text-[#8A857A] font-mono">
+              <p className="text-[10px] text-[#8A857A] font-mono truncate">
                 CIN: {COMPANY_DETAILS.cin} • Drug Lic: {COMPANY_DETAILS.drugLicenceDisplay}
               </p>
             </div>
           </div>
           <button
             onClick={handleResetAndClose}
-            className="p-2 rounded-full text-[#8A857A] hover:text-[#141414] hover:bg-[#F3F0EA] transition-colors"
+            className="p-2 rounded-full text-[#8A857A] hover:text-[#141414] hover:bg-[#F3F0EA] transition-colors shrink-0"
+            aria-label="Close RFQ modal"
           >
             <X className="w-5 h-5" />
           </button>
@@ -568,20 +569,20 @@ export const RfqModal: React.FC<RfqModalProps> = ({
             </div>
 
             {/* Submit Button */}
-            <div className="pt-3 flex items-center justify-end gap-3 border-t border-[#EFECE5]">
+            <div className="pt-3 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3 border-t border-[#EFECE5]">
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="btn-sensiq-white py-2.5 px-6 text-xs font-medium"
+                className="btn-sensiq-white py-2.5 px-6 text-xs font-medium w-full sm:w-auto justify-center whitespace-nowrap"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-sensiq-black py-2.5 px-7 text-xs font-medium disabled:opacity-50"
+                className="btn-sensiq-black py-2.5 px-7 text-xs font-medium w-full sm:w-auto justify-center whitespace-nowrap disabled:opacity-50"
               >
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-3.5 h-3.5 shrink-0" />
                 <span>{isSubmitting ? 'Submitting...' : 'Submit Commercial RFQ'}</span>
               </button>
             </div>

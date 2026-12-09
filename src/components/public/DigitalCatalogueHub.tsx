@@ -343,10 +343,10 @@ export const DigitalCatalogueHub: React.FC<DigitalCatalogueHubProps> = ({ onOpen
 
               <button
                 onClick={() => onOpenRfq()}
-                className="btn-sensiq-black text-xs py-2.5 px-5 font-bold shrink-0 inline-flex items-center gap-1.5"
+                className="btn-sensiq-black text-xs py-2.5 px-5 font-bold shrink-0 inline-flex items-center justify-center gap-1.5 w-full sm:w-auto whitespace-nowrap"
               >
                 <span>Request Pricing for {activeReg.shortCode}</span>
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight className="w-3.5 h-3.5 shrink-0" />
               </button>
             </div>
 

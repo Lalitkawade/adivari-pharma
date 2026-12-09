@@ -18,14 +18,16 @@ import toast from 'react-hot-toast';
 
 const PRESET_IMAGES = [
   { name: 'Glutanzyme 600mg', url: '/images/products/glutanzyme-600mg.jpg' },
-  { name: 'Threptohepa 5000', url: '/images/products/threptohepa-5000.jpg' },
+  { name: 'Glutanzyme Tablets', url: '/images/products/glutanzyme-tablets.jpg' },
+  { name: 'Threptohepa', url: '/images/products/threptohepa-5000.jpg' },
   { name: 'Esorior 40mg', url: '/images/products/esorior-40mg.jpg' },
   { name: 'Cefusurj 1.5g', url: '/images/products/cefusurj-1-5g.jpg' },
-  { name: 'Meroxcess 1gm', url: '/images/products/meroxcess-1gm.jpg' },
+  { name: 'Meroxcess', url: '/images/products/meroxcess-1gm.jpg' },
   { name: 'Colistibact', url: '/images/products/colistibact.jpg' },
   { name: 'Tigajet 50mg', url: '/images/products/tigajet-50mg.jpg' },
   { name: 'Tigastin 50mg', url: '/images/products/tigastin-50mg.jpg' },
-  { name: 'Cefushone 1.5gm', url: '/images/products/cefushone-1-5gm.jpg' }
+  { name: 'Cefushone', url: '/images/products/cefushone-1-5gm.jpg' },
+  { name: 'Minomist 100mg', url: '/images/products/minomist-100mg.jpg' }
 ];
 
 export const AdminProducts: React.FC = () => {
