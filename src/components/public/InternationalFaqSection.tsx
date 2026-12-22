@@ -27,7 +27,7 @@ export const InternationalFaqSection: React.FC<InternationalFaqSectionProps> = (
     },
     {
       question: "What are the legal registration, drug licensing, and corporate credentials of ADIVARI PHARMACEUTICALS PRIVATE LIMITED?",
-      answer: "ADIVARI PHARMACEUTICALS PRIVATE LIMITED is an incorporated pharmaceutical enterprise holding Corporate Identification Number (CIN) U46497MR2026PTC478419 under the Ministry of Corporate Affairs, RoC Mumbai. Our authorized drug licenses under Form 20B (No. 20B-647243) and Form 21B (No. 21B-647244) are issued by the Food & Drugs Administration (FDA Maharashtra) with statutory validity through 07/09/2031. Our registered office is at 265 Kharadkar Galli, Paithan, Aurangabad – 431105, Maharashtra, with tax registrations GSTIN 27ABGCA1438G1ZU, PAN ABGCA1438G, and TAN NSKA18910D. Official inquiries are handled directly at info@adivaripharma.com.",
+      answer: "ADIVARI PHARMACEUTICALS PRIVATE LIMITED is an incorporated pharmaceutical enterprise holding Corporate Identification Number (CIN) U46497MR2026PTC478419 under the Ministry of Corporate Affairs, RoC Mumbai. Our authorized drug licenses under Form 20B (No. 20B-647243) and Form 21B (No. 21B-647244) are issued by the Food & Drugs Administration (FDA Maharashtra) with statutory validity through 07/09/2031. Our registered office is at 265 Kharadkar Galli, Paithan, Aurangabad – 431105, Maharashtra, with tax registrations GSTIN 27ABGCA1438G1ZU, PAN ABGCA1438G, and TAN NSKA18910D. Official inquiries are handled directly at info@adivaripharmaceuticals.com.",
       category: "Corporate & Licensing"
     },
     {

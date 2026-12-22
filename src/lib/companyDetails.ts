@@ -32,7 +32,7 @@ export const COMPANY_DETAILS = {
     corridor: 'JNPT Seaport & Mumbai BOM Air Hub'
   },
   contact: {
-    email: 'info@adivaripharma.com',
+    email: 'info@adivaripharmaceuticals.com',
     exportEmail: 'export@adivaripharma.com',
     careersEmail: 'careers@adivaripharma.com',
     phone: '+91 80104 84563',
