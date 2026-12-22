@@ -1,5 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Product } from '../../lib/types';
+import { getProductSlug } from '../../lib/seo';
 import { 
   X, 
   FileText, 
@@ -163,8 +165,17 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
         {/* Modal Footer */}
         <div className="px-4 py-3.5 sm:px-6 sm:py-5 bg-[#FAF9F5] border-t border-[#EFECE5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
-          <div className="text-[11px] sm:text-xs font-mono text-[#8A857A] text-left break-words min-w-0">
-            Export Markets: <span className="text-[#141414] font-semibold">{product.exportMarkets.join(', ')}</span>
+          <div className="text-[11px] sm:text-xs font-mono text-[#8A857A] text-left break-words min-w-0 space-y-1">
+            <div>
+              Export Markets: <span className="text-[#141414] font-semibold">{product.exportMarkets.join(', ')}</span>
+            </div>
+            <Link
+              to={`/products/${getProductSlug(product)}`}
+              onClick={onClose}
+              className="inline-block text-[#3B5244] font-bold hover:underline"
+            >
+              Open Full Monograph Page &rarr;
+            </Link>
           </div>
 
           <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 w-full sm:w-auto shrink-0">

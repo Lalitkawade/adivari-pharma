@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useData } from '../../context/DataContext';
 import { Product } from '../../lib/types';
+import { COMPANY_DETAILS } from '../../lib/companyDetails';
+import { getProductSlug, SITE_URL } from '../../lib/seo';
+import { usePageSeo } from '../../hooks/usePageSeo';
 import { Navbar } from '../../components/public/Navbar';
 import { Hero } from '../../components/public/Hero';
 import { TrustBar } from '../../components/public/TrustBar';
@@ -16,6 +19,39 @@ import { StickyContactWidget } from '../../components/public/StickyContactWidget
 
 export const HomePage: React.FC = () => {
   const { products, categories } = useData();
+
+  const homeSchema = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: COMPANY_DETAILS.legalName,
+      url: `${SITE_URL}/`,
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${SITE_URL}/products?q={search_term_string}`,
+        'query-input': 'required name=search_term_string'
+      },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: products.length,
+        itemListElement: products.map((p, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: `${p.name} (${p.genericName})`,
+          url: `${SITE_URL}/products/${getProductSlug(p)}`
+        }))
+      }
+    }),
+    [products]
+  );
+
+  usePageSeo({
+    title: 'ADIVARI PHARMACEUTICALS PRIVATE LIMITED | WHO-GMP Global Pharmaceutical Exporter',
+    description:
+      'ADIVARI PHARMACEUTICALS PRIVATE LIMITED supplies WHO-GMP compliant sterile injectables, lyophilized critical care antibiotics, anticoagulants, PPIs, and hepatoprotective formulations across 25+ countries with CTD Modules 1-5 dossiers.',
+    canonicalPath: '/',
+    structuredData: homeSchema
+  });
 
   // Modals state
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);

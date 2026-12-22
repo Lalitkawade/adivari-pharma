@@ -1,5 +1,7 @@
 import React, { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { Product, Category } from '../../lib/types';
+import { getProductSlug } from '../../lib/seo';
 import { 
   Search, 
   ArrowUpDown, 
@@ -315,13 +317,15 @@ export const UnifiedFormulationsCatalog: React.FC<UnifiedFormulationsCatalogProp
 
                   {/* Product Title, Molecule & Strength (Aligned cleanly without multi-line squeezing) */}
                   <div className="mt-4 space-y-1.5 text-left">
-                    <h3 
-                      onClick={() => onSelect(prod)}
-                      title={prod.name}
-                      className="text-base sm:text-lg font-bold text-[#141414] font-['Plus_Jakarta_Sans'] tracking-tight leading-snug line-clamp-1 group-hover:text-[#D96B43] cursor-pointer transition-colors"
+                    <Link
+                      to={`/products/${getProductSlug(prod)}`}
+                      title={`${prod.name} - View Full Monograph`}
+                      className="block group/title"
                     >
-                      {prod.name}
-                    </h3>
+                      <h3 className="text-base sm:text-lg font-bold text-[#141414] font-['Plus_Jakarta_Sans'] tracking-tight leading-snug line-clamp-1 group-hover/title:text-[#D96B43] transition-colors">
+                        {prod.name}
+                      </h3>
+                    </Link>
 
                     <p 
                       title={prod.genericName}

@@ -1,58 +1,186 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  
-  <!-- Homepage & Core Global Export Portal -->
+
+  <!-- Core Site Pages -->
   <url>
     <loc>https://adivaripharma.com/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://adivaripharma.com/images/hero-aesthetic.jpg</image:loc>
-      <image:title>Adivari Pharmaceuticals - WHO-GMP Injectable Manufacturer and Exporter</image:title>
-      <image:caption>Sterile injectable formulations and global pharmaceutical exports from India</image:caption>
+      <image:title>ADIVARI PHARMACEUTICALS PRIVATE LIMITED - Global Pharmaceutical Exporter</image:title>
+      <image:caption>WHO-GMP critical care injectables, antibiotics, and pharmaceutical formulations from India</image:caption>
     </image:image>
   </url>
 
-  <!-- Product Catalog & Formulations -->
   <url>
-    <loc>https://adivaripharma.com/#core-products</loc>
-    <lastmod>2026-10-17</lastmod>
+    <loc>https://adivaripharma.com/products</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://adivaripharma.com/exports</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- International Export & Global Logistics -->
   <url>
-    <loc>https://adivaripharma.com/#export</loc>
-    <lastmod>2026-10-17</lastmod>
+    <loc>https://adivaripharma.com/quality</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://adivaripharma.com/images/facility-showcase.jpg</image:loc>
+      <image:title>WHO-GMP Certified Pharmaceutical Manufacturing &amp; Quality Assurance</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://adivaripharma.com/about</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://adivaripharma.com/contact</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://adivaripharma.com/careers</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <!-- Individual Product Monograph Pages -->
+  <url>
+    <loc>https://adivaripharma.com/products/glutanzyme-600mg</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://adivaripharma.com/images/products/glutanzyme-600mg.jpg</image:loc>
+      <image:title>GLUTANZYME 600 mg - Glutathione for Injection 600 mg</image:title>
+    </image:image>
   </url>
 
-  <!-- WHO-GMP Manufacturing Standards & Quality Compliance -->
   <url>
-    <loc>https://adivaripharma.com/#showcase</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- International Buyers & Importers FAQ -->
-  <url>
-    <loc>https://adivaripharma.com/#faq</loc>
-    <lastmod>2026-10-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Global Export Desk & RFQ Inquiries -->
-  <url>
-    <loc>https://adivaripharma.com/#contact</loc>
-    <lastmod>2026-10-17</lastmod>
+    <loc>https://adivaripharma.com/products/glutanzyme-tablets</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://adivaripharma.com/images/products/glutanzyme-tablets.jpg</image:loc>
+      <image:title>GLUTANZYME Tablets - Glutathione Tablets 500 mg</image:title>
+    </image:image>
   </url>
-  
+
+  <url>
+    <loc>https://adivaripharma.com/products/threptohepa</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://adivaripharma.com/images/products/threptohepa-5000.jpg</image:loc>
+      <image:title>THREPTOHEPA - Heparin Sodium Injection IP 5000 IU &amp; 25000 IU</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://adivaripharma.com/products/esorior-40mg</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://adivaripharma.com/images/products/esorior-40mg.jpg</image:loc>
+      <image:title>ESORIOR-40 mg - Esomeprazole for Injection 40 mg</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://adivaripharma.com/products/cefusurj-1-5g</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://adivaripharma.com/images/products/cefusurj-1-5g.jpg</image:loc>
+      <image:title>CEFUSURJ 1.5 G - Cefoperazone &amp; Sulbactam for Injection 1.5 g</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://adivaripharma.com/products/meroxcess</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://adivaripharma.com/images/products/meroxcess-1gm.jpg</image:loc>
+      <image:title>MEROXCESS - Meropenem Injection IP 500 mg &amp; 1 gm</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://adivaripharma.com/products/colistibact</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://adivaripharma.com/images/products/colistibact.jpg</image:loc>
+      <image:title>COLISTIBACT - Colistimethate Sodium for Injection IP 1/2/3/4.5 MIU</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://adivaripharma.com/products/tigajet-50mg</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://adivaripharma.com/images/products/tigajet-50mg.jpg</image:loc>
+      <image:title>TIGAJET-50mg - Tigecycline for Injection USP 50 mg</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://adivaripharma.com/products/tigastin-50mg</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://adivaripharma.com/images/products/tigastin-50mg.jpg</image:loc>
+      <image:title>TIGASTIN-50MG - Tigecycline for Injection USP 50 mg</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://adivaripharma.com/products/cefushone</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://adivaripharma.com/images/products/cefushone-1-5gm.jpg</image:loc>
+      <image:title>CEFUSHONE - Cefuroxime Injection IP 750 mg &amp; 1.5 gm</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://adivaripharma.com/products/minomist-100mg</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://adivaripharma.com/images/products/minomist-100mg.jpg</image:loc>
+      <image:title>MINOMIST-100mg - Minocycline for Injection USP 100 mg</image:title>
+    </image:image>
+  </url>
+
 </urlset>

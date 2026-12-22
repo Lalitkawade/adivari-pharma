@@ -1,0 +1,26 @@
+{
+  "name": "ADIVARI PHARMACEUTICALS PRIVATE LIMITED",
+  "short_name": "Adivari Pharma",
+  "description": "WHO-GMP Compliant Pharmaceutical Formulations & Global Export Desk",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ECEAE4",
+  "theme_color": "#141414",
+  "icons": [
+    {
+      "src": "/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

@@ -71,14 +71,29 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRfq }) => {
             About Us
           </Link>
 
-          <a href="/#catalog" className="nav-segment-link flex items-center gap-1.5">
+          <Link
+            to="/products"
+            className={`nav-segment-link flex items-center gap-1.5 ${
+              location.pathname.startsWith('/products') ? 'font-bold text-[#141414]' : ''
+            }`}
+          >
             <span className="w-1.5 h-1.5 rounded-full bg-[#E2CA40]" />
             <span>Formulations</span>
-          </a>
+          </Link>
 
-          <a href="/#export" className="nav-segment-link">
+          <Link
+            to="/exports"
+            className={`nav-segment-link ${isCurrent('/exports') ? 'font-bold text-[#141414]' : ''}`}
+          >
             Global Export
-          </a>
+          </Link>
+
+          <Link
+            to="/quality"
+            className={`nav-segment-link ${isCurrent('/quality') ? 'font-bold text-[#141414]' : ''}`}
+          >
+            Quality
+          </Link>
 
           <Link
             to="/careers"
@@ -87,9 +102,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRfq }) => {
             Careers
           </Link>
 
-          <a href="/#contact" className="nav-segment-link">
+          <Link
+            to="/contact"
+            className={`nav-segment-link ${isCurrent('/contact') ? 'font-bold text-[#141414]' : ''}`}
+          >
             Contact
-          </a>
+          </Link>
         </nav>
 
         {/* Right Desktop: WhatsApp Direct + Black Pill Action CTA Button + Admin Link */}
@@ -170,22 +188,30 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRfq }) => {
               <span>About Us</span>
             </Link>
 
-            <a
-              href="/#catalog"
+            <Link
+              to="/products"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-xl bg-[#FAF9F5] border border-[#EAE6DC] text-xs font-bold text-[#141414] hover:bg-[#F0ECE2] transition-colors flex items-center justify-between col-span-2"
             >
               <span>Formulations Portfolio &amp; Catalog</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#E2CA40]" />
-            </a>
+            </Link>
 
-            <a
-              href="/#export"
+            <Link
+              to="/exports"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-xl bg-[#FAF9F5] border border-[#EAE6DC] text-xs font-bold text-[#141414] hover:bg-[#F0ECE2] transition-colors"
             >
               Global Export
-            </a>
+            </Link>
+
+            <Link
+              to="/quality"
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-2.5 rounded-xl bg-[#FAF9F5] border border-[#EAE6DC] text-xs font-bold text-[#141414] hover:bg-[#F0ECE2] transition-colors"
+            >
+              WHO-GMP Quality
+            </Link>
 
             <Link
               to="/careers"
@@ -195,21 +221,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRfq }) => {
               Careers
             </Link>
 
-            <a
-              href="/#faq"
-              onClick={() => setMobileMenuOpen(false)}
-              className="p-2.5 rounded-xl bg-[#FAF9F5] border border-[#EAE6DC] text-xs font-bold text-[#141414] hover:bg-[#F0ECE2] transition-colors"
-            >
-              Trade FAQ
-            </a>
-
-            <a
-              href="/#contact"
+            <Link
+              to="/contact"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-xl bg-[#FAF9F5] border border-[#EAE6DC] text-xs font-bold text-[#141414] hover:bg-[#F0ECE2] transition-colors"
             >
               Contact
-            </a>
+            </Link>
           </div>
 
           <div className="pt-1 flex flex-col gap-2">

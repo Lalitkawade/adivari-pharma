@@ -1,8 +1,13 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { HomePage } from './pages/public/HomePage';
+import { ProductsPage } from './pages/public/ProductsPage';
+import { ProductDetailPage } from './pages/public/ProductDetailPage';
+import { ExportsPage } from './pages/public/ExportsPage';
+import { QualityPage } from './pages/public/QualityPage';
 import { AboutPage } from './pages/public/AboutPage';
 import { CareersPage } from './pages/public/CareersPage';
+import { ContactPage } from './pages/public/ContactPage';
 import { AdminLogin } from './pages/admin/AdminLogin';
 import { AdminLayout } from './pages/admin/AdminLayout';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
@@ -40,18 +45,26 @@ export const App: React.FC = () => {
         {/* Public Storefront Routes with Proper Nomenclature */}
         <Route path="/" element={<HomePage />} />
         
-        {/* About Us Page & Aliases */}
+        {/* Dedicated Indexable Product Catalog & Monograph Pages */}
+        <Route path="/products" element={<ProductsPage />} />
+        <Route path="/products/:slug" element={<ProductDetailPage />} />
+        <Route path="/catalog" element={<Navigate to="/products" replace />} />
+
+        {/* Dedicated Export, Quality, About, Careers & Contact Pages */}
+        <Route path="/exports" element={<ExportsPage />} />
+        <Route path="/global-exports" element={<Navigate to="/exports" replace />} />
+
+        <Route path="/quality" element={<QualityPage />} />
+        <Route path="/quality-compliance" element={<Navigate to="/quality" replace />} />
+
         <Route path="/about" element={<AboutPage />} />
         <Route path="/about-us" element={<Navigate to="/about" replace />} />
 
-        {/* Careers Page & Aliases */}
         <Route path="/careers" element={<CareersPage />} />
         <Route path="/career" element={<Navigate to="/careers" replace />} />
 
-        {/* Formulations & Catalog Redirects */}
-        <Route path="/products" element={<Navigate to="/#catalog" replace />} />
-        <Route path="/catalog" element={<Navigate to="/#catalog" replace />} />
-        <Route path="/contact" element={<Navigate to="/#contact" replace />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
 
         {/* Admin Auth Route */}
         <Route path="/admin/login" element={<AdminLogin />} />

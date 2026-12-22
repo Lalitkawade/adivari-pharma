@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Building2, 
@@ -27,10 +27,36 @@ import { Footer } from '../../components/public/Footer';
 import { RfqModal } from '../../components/public/RfqModal';
 import { StickyContactWidget } from '../../components/public/StickyContactWidget';
 import { COMPANY_DETAILS } from '../../lib/companyDetails';
+import { buildBreadcrumbSchema, SITE_URL } from '../../lib/seo';
+import { usePageSeo } from '../../hooks/usePageSeo';
 
 export const AboutPage: React.FC = () => {
   const [isRfqOpen, setIsRfqOpen] = useState(false);
   const [rfqProductId, setRfqProductId] = useState<string | undefined>(undefined);
+
+  const aboutSchema = useMemo(
+    () => [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: `About ${COMPANY_DETAILS.legalName}`,
+        url: `${SITE_URL}/about`,
+        description: `Corporate profile, CIN ${COMPANY_DETAILS.cin}, GSTIN ${COMPANY_DETAILS.gstin}, FDA Maharashtra Drug Licences 20B-647243 & 21B-647244, cleanroom capabilities, and global pharmaceutical export infrastructure.`
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'About Us', path: '/about' }
+      ])
+    ],
+    []
+  );
+
+  usePageSeo({
+    title: 'About Us & Corporate Credentials | ADIVARI PHARMACEUTICALS PRIVATE LIMITED',
+    description: `Learn about ${COMPANY_DETAILS.legalName} (CIN: ${COMPANY_DETAILS.cin}, FDA MH Drug Licences: 20B-647243 & 21B-647244). WHO-GMP accredited sterile injectables and global export operations across 25+ countries.`,
+    canonicalPath: '/about',
+    structuredData: aboutSchema
+  });
 
   const handleOpenRfq = (productId?: string) => {
     setRfqProductId(productId);

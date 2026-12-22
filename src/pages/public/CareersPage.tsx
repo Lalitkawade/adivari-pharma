@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Briefcase, 
@@ -26,6 +26,8 @@ import { RfqModal } from '../../components/public/RfqModal';
 import { StickyContactWidget } from '../../components/public/StickyContactWidget';
 import { useData } from '../../context/DataContext';
 import { COMPANY_DETAILS } from '../../lib/companyDetails';
+import { buildBreadcrumbSchema, SITE_URL } from '../../lib/seo';
+import { usePageSeo } from '../../hooks/usePageSeo';
 import toast from 'react-hot-toast';
 
 const DEPARTMENTS = [
@@ -51,6 +53,32 @@ const PHONE_REGEX = /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\./0-9]{6,20}$/;
 
 export const CareersPage: React.FC = () => {
   const { addQuotation } = useData();
+
+  const careersSchema = useMemo(
+    () => [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: `Careers at ${COMPANY_DETAILS.legalName}`,
+        url: `${SITE_URL}/careers`,
+        description:
+          'Pharmaceutical career opportunities in Regulatory Affairs, QA/QC, International Exports, Formulation R&D, Supply Chain, and Trade Finance at ADIVARI PHARMACEUTICALS PRIVATE LIMITED.'
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Careers', path: '/careers' }
+      ])
+    ],
+    []
+  );
+
+  usePageSeo({
+    title: 'Careers & Talent Acquisition | ADIVARI PHARMACEUTICALS PRIVATE LIMITED',
+    description:
+      'Apply for pharmaceutical roles in Regulatory Affairs (CTD), QA/QC, International Exports, Sterile R&D, and Cold-Chain Supply Chain at ADIVARI PHARMACEUTICALS PRIVATE LIMITED.',
+    canonicalPath: '/careers',
+    structuredData: careersSchema
+  });
   
   // Quotation Modal state
   const [isRfqOpen, setIsRfqOpen] = useState(false);

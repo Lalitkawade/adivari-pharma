@@ -77,14 +77,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenRfq }) => {
                   </Link>
                 </li>
                 <li>
-                  <a href="/#catalog" className="hover:text-white transition-colors">
-                    Catalog
-                  </a>
+                  <Link to="/products" className="hover:text-white transition-colors">
+                    Products Catalog
+                  </Link>
                 </li>
                 <li>
-                  <a href="/#export" className="hover:text-white transition-colors">
-                    Exports
-                  </a>
+                  <Link to="/exports" className="hover:text-white transition-colors">
+                    Global Exports
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/quality" className="hover:text-white transition-colors">
+                    WHO-GMP Quality
+                  </Link>
                 </li>
                 <li>
                   <Link to="/careers" className="hover:text-[#E2CA40] transition-colors font-semibold flex items-center gap-1">
@@ -93,53 +98,53 @@ export const Footer: React.FC<FooterProps> = ({ onOpenRfq }) => {
                   </Link>
                 </li>
                 <li>
-                  <a href="/#showcase" className="hover:text-white transition-colors">
-                    Standards
-                  </a>
-                </li>
-                <li>
-                  <a href="/#faq" className="hover:text-white transition-colors">
-                    Trade FAQ
-                  </a>
-                </li>
-                <li>
-                  <a href="/#contact" className="hover:text-white transition-colors">
-                    Contact
-                  </a>
+                  <Link to="/contact" className="hover:text-white transition-colors">
+                    Contact Desk
+                  </Link>
                 </li>
               </ul>
             </div>
 
-            {/* Column 3: Formulations */}
+            {/* Column 3: Formulations (Direct Product Page Links for SEO/GEO) */}
             <div className="space-y-2">
               <h4 className="font-bold text-white font-mono text-[11px] uppercase tracking-wider">
                 Formulations
               </h4>
               <ul className="space-y-1.5 text-[11px] text-[#CBC7BB]">
                 <li>
-                  <a href="/#catalog" className="hover:text-white transition-colors">
-                    • Tigecycline 50mg
-                  </a>
+                  <Link to="/products/tigastin-50mg" className="hover:text-white transition-colors">
+                    • Tigecycline (Tigastin)
+                  </Link>
                 </li>
                 <li>
-                  <a href="/#catalog" className="hover:text-white transition-colors">
-                    • Meropenem 1000mg
-                  </a>
+                  <Link to="/products/meroxcess" className="hover:text-white transition-colors">
+                    • Meropenem (Meroxcess)
+                  </Link>
                 </li>
                 <li>
-                  <a href="/#catalog" className="hover:text-white transition-colors">
-                    • Heparin 5000 IU
-                  </a>
+                  <Link to="/products/colistibact" className="hover:text-white transition-colors">
+                    • Colistimethate (Colistibact)
+                  </Link>
                 </li>
                 <li>
-                  <a href="/#catalog" className="hover:text-white transition-colors">
-                    • Esomeprazole 40mg
-                  </a>
+                  <Link to="/products/glutanzyme-600mg" className="hover:text-white transition-colors">
+                    • Glutathione (Glutanzyme)
+                  </Link>
                 </li>
                 <li>
-                  <a href="/#catalog" className="hover:text-white transition-colors">
-                    • Contract OEM
-                  </a>
+                  <Link to="/products/cefushone" className="hover:text-white transition-colors">
+                    • Cefuroxime (Cefushone)
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/products/threptohepa" className="hover:text-white transition-colors">
+                    • Heparin (Threptohepa)
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/products/esorior-40mg" className="hover:text-white transition-colors">
+                    • Esomeprazole (Esorior)
+                  </Link>
                 </li>
               </ul>
             </div>
