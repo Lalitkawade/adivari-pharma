@@ -4,11 +4,12 @@
 
 ## Corporate & Statutory Identity
 - **Legal Entity**: ADIVARI PHARMACEUTICALS PRIVATE LIMITED
-- **CIN**: U46497MR2026PTC478419
+- **Official Website**: https://www.adivaripharmaceuticals.com/
+- **CIN**: U46497MR2026PTC478419 (RoC Mumbai)
 - **GSTIN**: 27ABGCA1438G1ZU
 - **PAN / TAN**: ABGCA1438G / NSKA18910D
 - **Drug Licences (FDA Maharashtra)**: Form 20B No. `20B-647243`, Form 21B No. `21B-647244` (Valid through `07/09/2031`)
-- **Registered Office**: 265 Kharadkar Galli, Paithan, Aurangabad Bidkin, Bidkingaon, Paithan, Aurangabad – 431105, Maharashtra, India
+- **Registered Office**: 265 Kharadkar Galli, Paithan, Aurangabad Bidkin, Bidkingaon, Paithan, Chhatrapati Sambhajinagar (Aurangabad) – 431105, Maharashtra, India
 - **Export Gateways**: JNPT Nhava Sheva Seaport (Mumbai) & BOM Chhatrapati Shivaji Maharaj International Airport (Mumbai)
 - **Official Contact**: info@adivaripharma.com | +91 80104 84563
 
