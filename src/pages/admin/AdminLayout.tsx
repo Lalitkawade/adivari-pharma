@@ -13,6 +13,7 @@ import {
   Menu, 
   X
 } from 'lucide-react';
+import { AgencyCredit } from '../../components/common/AgencyCredit';
 
 export const AdminLayout: React.FC = () => {
   const { user, logout } = useAuth();
@@ -165,6 +166,8 @@ export const AdminLayout: React.FC = () => {
               <LogOut className="w-4 h-4" />
             </button>
           </div>
+
+          <AgencyCredit variant="admin-sidebar" />
         </div>
 
       </aside>

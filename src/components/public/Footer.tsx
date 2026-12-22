@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, Mail, ArrowUp, MapPin, Phone, Plane, Ship, Globe2, Briefcase, ShieldCheck, FileText } from 'lucide-react';
 import { COMPANY_DETAILS } from '../../lib/companyDetails';
+import { AgencyCredit } from '../common/AgencyCredit';
 
 interface FooterProps {
   onOpenRfq: () => void;
@@ -252,12 +253,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenRfq }) => {
         </div>
 
         {/* Bottom Strip */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#A8A497]">
-          <div className="text-center sm:text-left">
-            &copy; {new Date().getFullYear()} {COMPANY_DETAILS.legalName}. All rights reserved.
+        <div className="pt-4 flex flex-col lg:flex-row items-center justify-between gap-3 text-[11px] text-[#A8A497]">
+          <div className="flex flex-col items-center lg:items-start gap-1.5 text-center lg:text-left">
+            <div>
+              &copy; {new Date().getFullYear()} {COMPANY_DETAILS.legalName}. All rights reserved.
+            </div>
+            <AgencyCredit variant="footer" />
           </div>
 
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             <Link to="/about" className="hover:text-white transition-colors">
               About
             </Link>

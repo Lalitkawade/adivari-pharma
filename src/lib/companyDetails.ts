@@ -4,6 +4,15 @@ export interface DrugLicence {
   validity: string;
 }
 
+export const AGENCY_CREDIT = {
+  name: 'LK Digital Solution',
+  label: 'Developed & Managed by',
+  phoneDisplay: '+91 92701 38287',
+  phoneRaw: '+919270138287',
+  whatsappUrl:
+    'https://wa.me/919270138287?text=Hello%20LK%20Digital%20Solution%2C%20I%20am%20reaching%20out%20regarding%20the%20Adivari%20Pharmaceuticals%20website.'
+} as const;
+
 export const COMPANY_DETAILS = {
   legalName: 'ADIVARI PHARMACEUTICALS PRIVATE LIMITED',
   brandName: 'Adivari Pharmaceuticals',

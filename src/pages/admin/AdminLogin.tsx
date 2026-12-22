@@ -12,6 +12,7 @@ import {
   Loader2,
   CheckCircle2
 } from 'lucide-react';
+import { AgencyCredit } from '../../components/common/AgencyCredit';
 
 export const AdminLogin: React.FC = () => {
   const [view, setView] = useState<'login' | 'forgot'>('login');
@@ -239,6 +240,8 @@ export const AdminLogin: React.FC = () => {
             <span>Return to Public Storefront</span>
           </Link>
         </div>
+
+        <AgencyCredit variant="admin-card" />
 
       </div>
     </div>
