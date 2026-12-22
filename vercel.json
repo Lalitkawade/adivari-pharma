@@ -1,4 +1,39 @@
 {
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "adivaripharmaceuticals.com"
+        }
+      ],
+      "destination": "https://www.adivaripharmaceuticals.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "adivaripharma.com"
+        }
+      ],
+      "destination": "https://www.adivaripharmaceuticals.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.adivaripharma.com"
+        }
+      ],
+      "destination": "https://www.adivaripharmaceuticals.com/$1",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api|assets|images|icons\\.svg|logo\\.png|favicon\\.ico|favicon-.*\\.png|apple-touch-icon\\.png|site\\.webmanifest|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt).*)",

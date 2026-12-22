@@ -1,7 +1,7 @@
 import { Product } from './types';
 import { COMPANY_DETAILS } from './companyDetails';
 
-export const SITE_URL = 'https://adivaripharma.com';
+export const SITE_URL = 'https://www.adivaripharmaceuticals.com';
 
 const PRODUCT_SLUG_OVERRIDES: Record<string, string> = {
   'prod-glutanzyme-600mg': 'glutanzyme-600mg',

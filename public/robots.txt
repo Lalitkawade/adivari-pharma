@@ -1,6 +1,6 @@
 # Robots.txt for ADIVARI PHARMACEUTICALS PRIVATE LIMITED
 # Global Pharmaceutical Manufacturer & Exporter
-# https://adivaripharma.com/
+# https://www.adivaripharmaceuticals.com/
 
 User-agent: *
 Allow: /
@@ -53,4 +53,4 @@ Allow: /
 Crawl-delay: 1
 
 # Sitemap & LLM Index Locations
-Sitemap: https://adivaripharma.com/sitemap.xml
+Sitemap: https://www.adivaripharmaceuticals.com/sitemap.xml

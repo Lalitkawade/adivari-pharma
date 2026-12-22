@@ -11,7 +11,7 @@
 - **Export Dispatch Hubs**: Jawaharlal Nehru Port Trust (JNPT Nhava Sheva, Mumbai Seaport) & Chhatrapati Shivaji Maharaj International Airport (BOM, Mumbai)
 - **Official Email**: info@adivaripharma.com
 - **Official Phone / WhatsApp**: +91 80104 84563
-- **Website**: https://adivaripharma.com/
+- **Website**: https://www.adivaripharmaceuticals.com/
 
 ## Regulatory & Export Capabilities
 - **Quality Accreditations**: WHO-GMP compliant partner manufacturing lines, ISO 9001:2015 aligned quality systems, Grade A / Class 100 aseptic filling & lyophilization
@@ -29,7 +29,7 @@
 ## Complete Product Monographs (11 Formulations)
 
 ### 1. GLUTANZYME 600 mg
-- **URL**: https://adivaripharma.com/products/glutanzyme-600mg
+- **URL**: https://www.adivaripharmaceuticals.com/products/glutanzyme-600mg
 - **Generic Name (API)**: Glutathione for Injection 600 mg (CAS: 70-18-8)
 - **Category**: Hepatoprotective & Antioxidants
 - **Pharmacopeia & Form**: USP | Lyophilized Powder for IV Injection
@@ -39,7 +39,7 @@
 - **Clinical Highlights**: Resets phase II biotransformation, replenishes intracellular GSH, reduces TNF-alpha/IL-6/IL-8, regenerates Vitamin C & E, and improves liver biomarkers (S. Bilirubin 28%, SGOT 38%, SGPT 43%, GGT 35%).
 
 ### 2. GLUTANZYME Tablets
-- **URL**: https://adivaripharma.com/products/glutanzyme-tablets
+- **URL**: https://www.adivaripharmaceuticals.com/products/glutanzyme-tablets
 - **Generic Name (API)**: Glutathione Tablets 500 mg (CAS: 70-18-8)
 - **Category**: Hepatoprotective & Antioxidants
 - **Pharmacopeia & Form**: USP | Oral Film-Coated Tablets
@@ -48,7 +48,7 @@
 - **Indications**: Alcoholic Liver Disease (ALD), Chronic Hepatitis Support, Oxidative Stress Management, Cellular Detoxification, Hepatic Recovery Maintenance.
 
 ### 3. THREPTOHEPA (5000 IU & 25000 IU)
-- **URL**: https://adivaripharma.com/products/threptohepa
+- **URL**: https://www.adivaripharmaceuticals.com/products/threptohepa
 - **Generic Name (API)**: Heparin Sodium Injection IP 5000 IU / 5ml & 25000 IU / 5ml (CAS: 9041-08-1)
 - **Category**: Anticoagulants
 - **Pharmacopeia & Form**: IP | Sterile Solution for IV or Subcutaneous Injection
@@ -57,7 +57,7 @@
 - **Indications**: Cardiopulmonary Bypass for Heart Surgery, Acute Coronary Syndrome, Deep-Vein Thrombosis (DVT), Pulmonary Embolism & VTE Prophylaxis, Hemofiltration.
 
 ### 4. ESORIOR-40 mg
-- **URL**: https://adivaripharma.com/products/esorior-40mg
+- **URL**: https://www.adivaripharmaceuticals.com/products/esorior-40mg
 - **Generic Name (API)**: Esomeprazole for Injection 40 mg (CAS: 161796-78-7)
 - **Category**: Gastroenterology
 - **Pharmacopeia & Form**: USP | Lyophilized Powder for Intravenous Injection
@@ -67,7 +67,7 @@
 - **Clinical Highlights**: Achieves intragastric pH > 4 for 47.8% in first 4h and 55% on day 3 (vs. Pantoprazole IV 18.9% / 35.2%), with 94.2% success in controlling recurrent ulcer bleeding within 72h.
 
 ### 5. CEFUSURJ 1.5 G
-- **URL**: https://adivaripharma.com/products/cefusurj-1-5g
+- **URL**: https://www.adivaripharmaceuticals.com/products/cefusurj-1-5g
 - **Generic Name (API)**: Cefoperazone & Sulbactam for Injection 1.5 g (CAS: 62893-20-3)
 - **Category**: Critical Care & Antibiotics
 - **Pharmacopeia & Form**: USP | Sterile Dry Powder for IM & IV Injection
@@ -77,7 +77,7 @@
 - **Clinical Highlights**: Minimal resistance against A. baumannii (0%) and P. aeruginosa (2.4%), >91% microbiological success in IAIs, and 25% reduction in overall ICU mortality rate.
 
 ### 6. MEROXCESS (500 mg & 1 gm)
-- **URL**: https://adivaripharma.com/products/meroxcess
+- **URL**: https://www.adivaripharmaceuticals.com/products/meroxcess
 - **Generic Name (API)**: Meropenem Injection IP 500 mg & 1000 mg (1 gm) (CAS: 119478-56-7)
 - **Category**: Critical Care & Antibiotics
 - **Pharmacopeia & Form**: IP | Powder for IV Injection or Infusion Reconstitution
@@ -87,7 +87,7 @@
 - **Clinical Highlights**: 100% ESBL pathogen eradication, 91.4% clinical response in sepsis, recommended by ATS, IDSA, and Surgical Infection Society.
 
 ### 7. COLISTIBACT (1 / 2 / 3 / 4.5 MIU)
-- **URL**: https://adivaripharma.com/products/colistibact
+- **URL**: https://www.adivaripharmaceuticals.com/products/colistibact
 - **Generic Name (API)**: Colistimethate Sodium for Injection IP (CAS: 8068-28-8)
 - **Category**: Critical Care & Antibiotics
 - **Pharmacopeia & Form**: IP | Lyophilized Powder for IV Injection, Infusion or Inhalation
@@ -97,7 +97,7 @@
 - **Clinical Highlights**: 9 MIU/day divided regimen yields 2.93 mg/L Cmax, ~79% clinical cure rate, lower renal toxicity, and 100% synergy with carbapenems or tigecycline.
 
 ### 8. TIGAJET-50mg
-- **URL**: https://adivaripharma.com/products/tigajet-50mg
+- **URL**: https://www.adivaripharmaceuticals.com/products/tigajet-50mg
 - **Generic Name (API)**: Tigecycline for Injection USP 50 mg (CAS: 220620-09-7)
 - **Category**: Critical Care & Antibiotics
 - **Pharmacopeia & Form**: USP | Lyophilized Powder for IV Infusion
@@ -106,7 +106,7 @@
 - **Indications**: Complicated Intra-Abdominal Infections (cIAIs), cSSTIs, Community-Acquired Pneumonia (CAP), Polymicrobial MDR Infections.
 
 ### 9. TIGASTIN-50MG
-- **URL**: https://adivaripharma.com/products/tigastin-50mg
+- **URL**: https://www.adivaripharmaceuticals.com/products/tigastin-50mg
 - **Generic Name (API)**: Tigecycline for Injection USP 50 mg (CAS: 220620-09-7)
 - **Category**: Critical Care & Antibiotics
 - **Pharmacopeia & Form**: USP | Lyophilized Powder for IV Infusion
@@ -115,7 +115,7 @@
 - **Indications**: cIAIs, cSSTIs, CAP, Polymicrobial MDR Infections (MRSA 99.9%, VRE 100%, ESBL E. coli 99.8%, 84.1% Carbapenem synergy).
 
 ### 10. CEFUSHONE (750 mg & 1.5 gm)
-- **URL**: https://adivaripharma.com/products/cefushone
+- **URL**: https://www.adivaripharmaceuticals.com/products/cefushone
 - **Generic Name (API)**: Cefuroxime Injection IP 750 mg & 1.5 gm (CAS: 56238-63-2)
 - **Category**: Critical Care & Antibiotics
 - **Pharmacopeia & Form**: IP | Sterile Powder for Intravenous / IM Injection
@@ -124,7 +124,7 @@
 - **Indications**: Bone & Joint Infections, Post-Surgical & Knee Arthroplasty Prophylaxis (97.2% success), SSTIs (88% cure), UTIs (90% susceptibility), Traumatic Wound Infections.
 
 ### 11. MINOMIST-100mg
-- **URL**: https://adivaripharma.com/products/minomist-100mg
+- **URL**: https://www.adivaripharmaceuticals.com/products/minomist-100mg
 - **Generic Name (API)**: Minocycline for Injection USP 100 mg (CAS: 13614-98-7)
 - **Category**: Critical Care & Antibiotics
 - **Pharmacopeia & Form**: USP | Lyophilized Powder for IV Infusion
